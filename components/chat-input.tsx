@@ -3,6 +3,7 @@
 import {
     BookmarkPlus,
     Download,
+    FileText,
     History,
     Image as ImageIcon,
     Link,
@@ -21,11 +22,11 @@ import {
 import { toast } from "sonner"
 import { ButtonWithTooltip } from "@/components/button-with-tooltip"
 import { TemplateCreateDialog } from "@/components/chat/TemplateCreateDialog"
+import { DocumentEditorModal } from "@/components/document-editor"
 import { ErrorToast } from "@/components/error-toast"
 import { HistoryDialog } from "@/components/history-dialog"
 import { ModelSelector } from "@/components/model-selector"
 import { SaveDialog } from "@/components/save-dialog"
-
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { UrlInputDialog } from "@/components/url-input-dialog"
@@ -239,6 +240,7 @@ export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(
         const [showHistory, setShowHistory] = useState(false)
         const [showUrlDialog, setShowUrlDialog] = useState(false)
         const [showSaveAsTemplate, setShowSaveAsTemplate] = useState(false)
+        const [showDocEditor, setShowDocEditor] = useState(false)
         const [isExtractingUrl, setIsExtractingUrl] = useState(false)
         const [sendShortcut, setSendShortcut] = useState("ctrl-enter")
         // Allow retry when there's an error (even if status is still "streaming" or "submitted")
@@ -528,6 +530,18 @@ export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(
                                 <ImageIcon className="h-4 w-4" />
                             </ButtonWithTooltip>
 
+                            <ButtonWithTooltip
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => setShowDocEditor(true)}
+                                disabled={isDisabled}
+                                tooltipContent="Document Editor"
+                                className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+                            >
+                                <FileText className="h-4 w-4" />
+                            </ButtonWithTooltip>
+
                             {onUrlChange && (
                                 <ButtonWithTooltip
                                     type="button"
@@ -631,6 +645,10 @@ export const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(
                     onOpenChange={setShowSaveAsTemplate}
                     onSuccess={() => setShowSaveAsTemplate(false)}
                     initialPrompt={input.trim()}
+                />
+                <DocumentEditorModal
+                    open={showDocEditor}
+                    onOpenChange={setShowDocEditor}
                 />
             </form>
         )

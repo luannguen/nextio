@@ -172,6 +172,7 @@ export default async function RootLayout({
             </head>
             <body
                 className={`${plusJakarta.variable} ${jetbrainsMono.variable} antialiased`}
+                suppressHydrationWarning
             >
                 <DictionaryProvider dictionary={dictionary}>
                     <DiagramProvider>{children}</DiagramProvider>
